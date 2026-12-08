@@ -1688,22 +1688,19 @@ html:not(.js) .menu-panel { position: relative; inset: auto; width: 100%; height
 
 /* The two stacked logo marks use the existing links as their four pairs. */
 html.js .menu-panel {
-  --menu-mark-height: max(248px, calc(100dvh - 148px - env(safe-area-inset-bottom, 0px)));
-  justify-content: flex-start;
-  gap: 14px;
+  display: grid;
+  grid-template: auto minmax(248px, 1fr) auto / minmax(0, 1fr);
+  gap: clamp(14px, 2.2dvh, 22px);
 }
-
-html.js .menu-top { flex-shrink: 0; }
-html.js .menu-footer { display: none; }
 
 html.js .menu-links {
   --tile-radius: clamp(7px, 1.15dvh, 18px);
   display: block;
   position: relative;
-  flex: none;
-  width: min(100%, calc(var(--menu-mark-height) / 3.0314));
+  justify-self: center;
+  height: 100%;
+  max-width: 100%;
   aspect-ratio: 283.3 / 858.8;
-  margin: auto;
 }
 
 html.js .menu-links a {
@@ -1768,8 +1765,3 @@ html.js .menu-links a:active { filter: brightness(.83); }
   --piece-top: 107.57%; --piece-left: 0%; --piece-corners: 0 0 0 var(--tile-radius);
 }
 
-@media (max-width: 620px), (pointer: coarse) and (max-height: 500px) {
-  html.js .menu-panel {
-    --menu-mark-height: max(248px, calc(min(100dvh - 204px, 100svh - 132px) - env(safe-area-inset-bottom, 0px)));
-  }
-}
