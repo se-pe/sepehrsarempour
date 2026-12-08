@@ -25,16 +25,17 @@
     .receipt-demo { grid-column: 1 / -1; width: min(100%, 520px); }
     .receipt-demo .button { margin-bottom: 20px; }
     .printer-slot {
-      position: relative; z-index: 1; height: 16px; padding: 4px 11px;
+      position: relative; z-index: 10000; height: 11px; padding: 3px 11px 0;
       border: 1px solid #373737; border-radius: 6px;
       background: linear-gradient(#393939, #181818 55%, #2a2a2a);
       box-shadow: 0 2px 3px #0005, inset 0 1px #fff3;
     }
     .printer-slot::after {
-      content: ""; display: block; height: 6px; border-radius: 2px;
-      background: #080808; box-shadow: 0 1px #ffffff42, inset 0 2px 2px #000;
+      content: ""; display: block; height: 7px; border-radius: 2px 2px 0 0;
+      background: #080808; box-shadow: inset 0 2px 2px #000;
     }
-    .paper-window { position: relative; height: 0; overflow: hidden; margin: -5px 8px 0; }
+    .menu-open .printer-slot { z-index: 1; }
+    .paper-window { position: relative; height: 0; overflow: hidden; margin: -2px 7px 0; }
     .receipt-paper {
       position: absolute; bottom: 0; inset-inline: 5px; padding: 36px 22px 38px;
       background: linear-gradient(98deg, #efeade, #fffdf6 12%, #faf7ee 86%, #ede7d9);
@@ -42,7 +43,8 @@
       clip-path: polygon(0 0, 100% 0, 100.00% calc(100% - 3px), 97.22% 100%, 94.44% calc(100% - 3px), 91.67% 100%, 88.89% calc(100% - 3px), 86.11% 100%, 83.33% calc(100% - 3px), 80.56% 100%, 77.78% calc(100% - 3px), 75.00% 100%, 72.22% calc(100% - 3px), 69.44% 100%, 66.67% calc(100% - 3px), 63.89% 100%, 61.11% calc(100% - 3px), 58.33% 100%, 55.56% calc(100% - 3px), 52.78% 100%, 50.00% calc(100% - 3px), 47.22% 100%, 44.44% calc(100% - 3px), 41.67% 100%, 38.89% calc(100% - 3px), 36.11% 100%, 33.33% calc(100% - 3px), 30.56% 100%, 27.78% calc(100% - 3px), 25.00% 100%, 22.22% calc(100% - 3px), 19.44% 100%, 16.67% calc(100% - 3px), 13.89% 100%, 11.11% calc(100% - 3px), 8.33% 100%, 5.56% calc(100% - 3px), 2.78% 100%, 0 100%);
     }
     .receipt-paper header { display: flex; align-items: center; gap: 12px; margin-bottom: 19px; }
-    .receipt-paper header img { width: 20px; height: auto; }
+    .receipt-mark { display: inline-flex; gap: 3px; flex: none; }
+    .receipt-mark img { width: 18px; height: auto; }
     .receipt-row { display: grid; gap: 3px; padding: 13px 0; min-height: 60px; border-top: 1px dashed #89857b; overflow-wrap: anywhere; }
     .receipt-row span { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; }
     a.receipt-row:hover strong, a.receipt-row:focus-visible strong { text-decoration: underline; }
@@ -112,12 +114,12 @@
 
     <section class="page-section">
       <div class="section-grid">
-        <div class="receipt-demo reveal">
+        <div class="receipt-demo">
           <button type="button" class="button dark" aria-expanded="false" aria-controls="receipt-window">Get in touch</button>
           <div class="printer-slot" aria-hidden="true"></div>
           <div class="paper-window" id="receipt-window" aria-hidden="true" inert>
             <div class="receipt-paper">
-              <header><img src="images/logo.svg" alt="" width="20" height="34"><strong>Sepehr Sarempour</strong></header>
+              <header><span class="receipt-mark" aria-hidden="true"><img src="images/logo.svg" alt="" width="18" height="30"><img src="images/logo.svg" alt="" width="18" height="30"></span><strong>Sepehr Sarempour</strong></header>
               <a class="receipt-row" href="mailto:sarempoursepehr@gmail.com"><span>Email</span><strong>sarempoursepehr@gmail.com</strong></a>
               <a class="receipt-row" href="https://www.instagram.com/mostdefinitelysepehr/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>@mostdefinitelysepehr</strong></a>
               <div class="receipt-row"><span>Phone · preview</span><strong>+98 ••• ••• ••••</strong></div>
