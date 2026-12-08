@@ -1363,6 +1363,13 @@ body::after,
   background-repeat: repeat;
 }
 
+/* Fade the page texture where it meets the browser's top and bottom bars. */
+body::after {
+  --grain-edge-fade: clamp(36px, 8svh, 72px);
+  -webkit-mask-image: linear-gradient(transparent, black var(--grain-edge-fade), black calc(100% - var(--grain-edge-fade)), transparent);
+  mask-image: linear-gradient(transparent, black var(--grain-edge-fade), black calc(100% - var(--grain-edge-fade)), transparent);
+}
+
 .menu-panel::after {
   content: none;
 }
