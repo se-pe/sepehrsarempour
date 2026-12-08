@@ -183,7 +183,22 @@
       const sizePaper = () => { if (button.getAttribute('aria-expanded') === 'true') windowEl.style.height = paper.offsetHeight + 'px'; };
       new ResizeObserver(sizePaper).observe(paper);
       button.addEventListener('click', () => {
-        if (button.getAttribute('aria-expanded') === 'true') return;
+        if (button.getAttribute('aria-expanded') === 'true') {
+          if (windowEl.inert) return;
+          if (motion.matches || typeof windowEl.animate !== 'function') {
+            windowEl.querySelector('a').focus();
+            return;
+          }
+          if (windowEl.getAnimations().some(animation => animation.playState === 'running')) return;
+          const height = paper.offsetHeight;
+          windowEl.animate([
+            { height: height + 'px', offset: 0 },
+            { height: (height - 6) + 'px', offset: .36 },
+            { height: (height + 1) + 'px', offset: .78 },
+            { height: height + 'px', offset: 1 }
+          ], { duration: 280, easing: 'cubic-bezier(.33, 0, .3, 1)' });
+          return;
+        }
         button.setAttribute('aria-expanded', 'true');
         const height = paper.offsetHeight;
         sizePaper();
