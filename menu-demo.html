@@ -33,9 +33,13 @@
     .tile:hover .target, .tile:focus-visible .target { filter: brightness(1.13); stroke: #f8f7f3; stroke-width: 2; }
     .tile:focus-visible { outline: none; }
     .label { font-size: 34px; font-weight: 750; letter-spacing: -.8px; text-anchor: middle; dominant-baseline: central; fill: var(--ink); pointer-events: none; }
-    .reveal { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: #393939; pointer-events: none; }
+    .reveal { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; pointer-events: none; }
     .reveal[hidden] { display: none; }
+    .reveal.is-work { pointer-events: auto; }
+    .surface, .companion { position: absolute; inset: 0; background: #393939; }
     .reveal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; background: #050505; }
+    .reveal.is-work iframe { opacity: 1; }
+    .reveal.is-work .companion, dialog.is-transitioning .work { visibility: hidden; }
     dialog.is-transitioning { overflow: visible; }
     dialog.is-transitioning .panel { opacity: 0; transition: opacity .18s ease; }
     dialog.is-transitioning::backdrop { background: #141414; transition: background .32s ease; }
@@ -76,60 +80,113 @@
         </svg>
       </nav>
     </div>
+    <div class="reveal" popover="manual" hidden aria-hidden="true">
+      <div class="companion"></div>
+      <div class="surface"><iframe title="Work" src="work.html" tabindex="-1"></iframe></div>
+    </div>
   </dialog>
-  <div class="reveal" hidden aria-hidden="true"><iframe title="Work page preview" src="work.html" tabindex="-1"></iframe></div>
   <script>
     const dialog = document.querySelector('dialog');
+    const panel = dialog.querySelector('.panel');
     const opener = document.querySelector('.open');
     const work = document.querySelector('.tile.work');
     const reveal = document.querySelector('.reveal');
+    const surface = reveal.querySelector('.surface');
+    const companion = reveal.querySelector('.companion');
     const frame = reveal.querySelector('iframe');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const fullscreen = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)';
     let transitioning = false;
 
     opener.addEventListener('click', () => dialog.showModal());
     dialog.querySelector('.close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener('cancel', event => { if (transitioning) event.preventDefault(); });
+    dialog.addEventListener('cancel', event => {
+      if (transitioning || !reveal.hidden) event.preventDefault();
+    });
 
-    function navigate(event) {
-      if (motion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    function clip(box, lift, corners) {
+      return 'inset(' + (box.top - lift) + 'px ' + (innerWidth - box.right) + 'px ' + (innerHeight - box.bottom + lift) + 'px ' + box.left + 'px round ' + corners + ')';
+    }
+
+    function openWork() {
+      reveal.hidden = false;
+      if (!reveal.matches(':popover-open')) reveal.showPopover();
+      reveal.classList.add('is-work');
+      reveal.removeAttribute('aria-hidden');
+      panel.inert = true;
+      dialog.setAttribute('aria-label', 'Work page');
+      dialog.removeAttribute('aria-labelledby');
+      surface.style.clipPath = '';
+      frame.tabIndex = 0;
+      frame.focus({ preventScroll: true });
+    }
+
+    async function navigate(event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
       if (!frame.contentDocument?.querySelector('main')) return;
       event.preventDefault();
       if (transitioning) return;
       transitioning = true;
-      const box = work.querySelector('.target').getBoundingClientRect();
-      const destination = work.getAttribute('href');
-      const initialClip = 'inset(' + box.top + 'px ' + (innerWidth - box.right) + 'px ' + (innerHeight - box.bottom) + 'px ' + box.left + 'px round 10px 0 0 10px)';
-      reveal.style.clipPath = initialClip;
-      reveal.hidden = false;
-      reveal.showPopover();
-      dialog.classList.add('is-transitioning');
-
-      const expansion = reveal.animate(
-        [{ clipPath: initialClip }, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)' }],
-        { duration: 440, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
-      );
-      const dissolve = frame.animate([{ opacity: 0 }, { opacity: 1 }],
-        { delay: 145, duration: 270, easing: 'ease-out', fill: 'forwards' });
-      Promise.allSettled([expansion.finished, dissolve.finished]).then(() => location.assign(destination));
-    }
-
-    if (typeof reveal.showPopover === 'function') {
-      reveal.setAttribute('popover', 'manual');
-      work.addEventListener('click', navigate);
-    }
-    addEventListener('pageshow', event => {
-      if (event.persisted && transitioning) {
-        transitioning = false;
-        reveal.getAnimations().forEach(animation => animation.cancel());
-        frame.getAnimations().forEach(animation => animation.cancel());
-        reveal.hidePopover();
-        reveal.hidden = true;
-        dialog.classList.remove('is-transitioning');
+      if (!motion.matches) {
+        const [large, small] = Array.from(work.querySelectorAll('.target'), shape => shape.getBoundingClientRect());
+        const largeCorners = '12px 0px 0px 12px';
+        const smallCorners = '0px 0px 0px 12px';
+        const largeStart = clip(large, 0, largeCorners);
+        const smallStart = clip(small, 0, smallCorners);
+        surface.style.clipPath = largeStart;
+        companion.style.clipPath = smallStart;
+        reveal.hidden = false;
+        reveal.showPopover();
+        dialog.classList.add('is-transitioning');
+        const expansion = surface.animate([
+          { clipPath: largeStart, offset: 0 },
+          { clipPath: clip(large, 7, largeCorners), offset: .16, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+          { clipPath: fullscreen }
+        ], { duration: 480, fill: 'forwards' });
+        const merge = companion.animate([
+          { clipPath: smallStart, opacity: 1, offset: 0 },
+          { clipPath: clip(small, 7, smallCorners), opacity: 1, offset: .32 },
+          { clipPath: clip(small, Math.max(12, small.top - large.bottom + 18), smallCorners), opacity: 0 }
+        ], { duration: 240, easing: 'ease-out', fill: 'forwards' });
+        const dissolve = frame.animate([{ opacity: 0 }, { opacity: 1 }],
+          { delay: 145, duration: 250, easing: 'ease-out', fill: 'forwards' });
+        const animations = [expansion, merge, dissolve];
+        await Promise.allSettled(animations.map(animation => animation.finished));
+        openWork();
+        animations.forEach(animation => animation.cancel());
+      } else {
+        openWork();
       }
-    });
+      history.pushState(null, '', '#work');
+      transitioning = false;
+    }
+
+    function syncHistory() {
+      if (location.hash === '#work') {
+        if (frame.contentDocument?.querySelector('main')) openWork();
+        return;
+      }
+      if (reveal.hidden) return;
+      reveal.hidePopover();
+      reveal.hidden = true;
+      reveal.classList.remove('is-work');
+      reveal.setAttribute('aria-hidden', 'true');
+      frame.tabIndex = -1;
+      panel.inert = false;
+      dialog.classList.remove('is-transitioning');
+      dialog.removeAttribute('aria-label');
+      dialog.setAttribute('aria-labelledby', 'menu-title');
+      work.focus({ preventScroll: true });
+    }
+
     dialog.showModal();
+    if (typeof reveal.showPopover === 'function') {
+      work.addEventListener('click', navigate);
+      addEventListener('popstate', syncHistory);
+      frame.addEventListener('load', syncHistory);
+      syncHistory();
+    }
   </script>
 </body>
 </html>
