@@ -1685,3 +1685,91 @@ html:not(.js) .menu-panel { position: relative; inset: auto; width: 100%; height
   .expertise-grid { grid-template-columns: 1fr; }
   .expertise-grid .info-card { min-height: 0; }
 }
+
+/* The two stacked logo marks use the existing links as their four pairs. */
+html.js .menu-panel {
+  --menu-mark-height: max(248px, calc(100dvh - 148px - env(safe-area-inset-bottom, 0px)));
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+html.js .menu-top { flex-shrink: 0; }
+html.js .menu-footer { display: none; }
+
+html.js .menu-links {
+  --tile-radius: clamp(7px, 1.15dvh, 18px);
+  display: block;
+  position: relative;
+  flex: none;
+  width: min(100%, calc(var(--menu-mark-height) / 3.0314));
+  aspect-ratio: 283.3 / 858.8;
+  margin: auto;
+}
+
+html.js .menu-links a {
+  position: absolute;
+  inset: var(--tile-top) auto auto var(--tile-left);
+  display: grid;
+  place-items: center;
+  width: 46.77%;
+  height: 30.85%;
+  background: var(--tile-fill);
+  color: var(--tile-ink);
+  border-radius: var(--tile-corners);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(16px, 3.15dvh, 31px);
+  font-weight: 750;
+  letter-spacing: -.025em;
+  text-transform: none;
+  opacity: 1;
+  transition: filter .18s ease;
+}
+
+html.js .menu-links a::after {
+  content: "";
+  position: absolute;
+  top: var(--piece-top);
+  left: var(--piece-left);
+  width: 100%;
+  height: 50%;
+  background: inherit;
+  border-radius: var(--piece-corners);
+}
+
+html.js .menu-links a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+html.js .menu-links a:focus-visible::after { outline: 2px solid #fff; outline-offset: 3px; }
+html.js .menu-links a:active { filter: brightness(.83); }
+@media (hover: hover) {
+  html.js .menu-links a:hover { filter: brightness(1.16); }
+}
+
+.menu-links a[href="index.html"] {
+  --tile-top: 0%; --tile-left: 0%; --tile-fill: #a6a6a6; --tile-ink: #141414;
+  --tile-corners: 0 var(--tile-radius) var(--tile-radius) 0;
+  --piece-top: 50%; --piece-left: -113.81%; --piece-corners: 0 0 0 var(--tile-radius);
+}
+
+.menu-links a[href="about.html"] {
+  --tile-top: 17.76%; --tile-left: 53.26%; --tile-fill: #646464; --tile-ink: #fff;
+  --tile-corners: var(--tile-radius) 0 0 var(--tile-radius);
+  --piece-top: 0%; --piece-left: 113.89%; --piece-corners: 0 var(--tile-radius) 0 0;
+}
+
+.menu-links a[href="work.html"] {
+  --tile-top: 51.4%; --tile-left: 0%; --tile-fill: #393939; --tile-ink: #fff;
+  --tile-corners: 0 var(--tile-radius) var(--tile-radius) 0;
+  --piece-top: -57.57%; --piece-left: 0%; --piece-corners: 0 var(--tile-radius) 0 0;
+}
+
+.menu-links a[href="contact.html"] {
+  --tile-top: 69.15%; --tile-left: 53.26%; --tile-fill: #d3d3d3; --tile-ink: #141414;
+  --tile-corners: var(--tile-radius) 0 0 var(--tile-radius);
+  --piece-top: 107.57%; --piece-left: 0%; --piece-corners: 0 0 0 var(--tile-radius);
+}
+
+@media (max-width: 620px), (pointer: coarse) and (max-height: 500px) {
+  html.js .menu-panel {
+    --menu-mark-height: max(248px, calc(min(100dvh - 204px, 100svh - 132px) - env(safe-area-inset-bottom, 0px)));
+  }
+}
