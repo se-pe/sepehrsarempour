@@ -1343,7 +1343,8 @@ html.js .reveal.is-visible {
   --grain-opacity: 0.13;
 }
 
-body::after {
+body::after,
+.menu-panel::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -1362,9 +1363,14 @@ body::after {
   background-repeat: repeat;
 }
 
+.menu-panel::after {
+  content: none;
+}
+
 /* Change the noise seed at each frame while the texture stays in place. */
 @media (prefers-reduced-motion: no-preference) {
-  body::after {
+  body::after,
+  .menu-panel::after {
     animation: grainFrames 0.5s steps(1, end) infinite;
   }
 }
@@ -1540,7 +1546,13 @@ html.js .hero .reveal {
     overscroll-behavior: none;
   }
 
+  body:has(.menu-panel.is-open) > :not(.menu-panel, .menu-backdrop),
+  body:has(.menu-panel.is-open)::after {
+    visibility: hidden;
+  }
+
   .menu-backdrop {
+    transition: none;
     min-height: 100vh;
     min-height: 100lvh;
     background: #181818;
@@ -1555,6 +1567,11 @@ html.js .hero .reveal {
     border-radius: var(--radius);
     gap: 24px;
     overscroll-behavior: contain;
+  }
+
+  .menu-panel.is-open::after {
+    content: "";
+    position: absolute;
   }
 }
 
