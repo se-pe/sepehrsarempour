@@ -25,20 +25,19 @@
     .close:hover { color: #141414; background: #f8f7f3; }
     nav { padding: 0 20px 18px; }
     .mark { display: block; width: 100%; height: min(71svh, 720px); overflow: visible; }
-    .tile-preview { pointer-events: none; transition: filter .2s ease; }
-    .target { fill: transparent; stroke: rgb(255 255 255 / 15%); stroke-width: 1.5; pointer-events: all; cursor: pointer; transition: stroke .2s ease; }
-    .tile:hover .tile-preview, .tile:focus-visible .tile-preview { filter: brightness(1.2); }
-    .tile:hover .target, .tile:focus-visible .target { stroke: #f8f7f3; stroke-width: 2.5; }
+    .home { --tile: #a6a6a6; --ink: #141414; }
+    .about { --tile: #646464; --ink: #fff; }
+    .work { --tile: #393939; --ink: #fff; }
+    .contact { --tile: #d3d3d3; --ink: #141414; }
+    .target { fill: var(--tile); pointer-events: all; cursor: pointer; transition: filter .18s ease, stroke .18s ease; }
+    .tile:hover .target, .tile:focus-visible .target { filter: brightness(1.13); stroke: #f8f7f3; stroke-width: 2; }
     .tile:focus-visible { outline: none; }
-    .label-back { fill: rgb(0 0 0 / 68%); pointer-events: none; }
-    .label { font-size: 26px; font-weight: 800; letter-spacing: -1px; fill: #fff; pointer-events: none; }
-    .crop-type { font-weight: 950; letter-spacing: -2px; }
-    .mask-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .reveal { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: #050505; clip-path: url(#work-reveal); pointer-events: none; }
+    .label { font-size: 34px; font-weight: 750; letter-spacing: -.8px; text-anchor: middle; dominant-baseline: central; fill: var(--ink); pointer-events: none; }
+    .reveal { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: #393939; pointer-events: none; }
     .reveal[hidden] { display: none; }
-    .reveal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; background: #050505; }
+    .reveal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; background: #050505; }
     dialog.is-transitioning { overflow: visible; }
-    dialog.is-transitioning .panel { opacity: 0; transition: opacity .32s ease; }
+    dialog.is-transitioning .panel { opacity: 0; transition: opacity .18s ease; }
     dialog.is-transitioning::backdrop { background: #141414; transition: background .32s ease; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -58,49 +57,26 @@
       </header>
       <nav aria-label="Portfolio">
         <svg class="mark" viewBox="0 0 283.3 858.8" aria-label="Logo navigation">
-          <defs>
-          <clipPath id="home-clip">
-            <path transform="translate(0 -27)" d="M132.5,27v264.9H18c-9.9,0-18-8.1-18-18V45c0-9.9,8.1-18,18-18h114.5Z"/><path transform="translate(0 -27)" d="M283.3,45v114.5h-132.5V27h114.5c9.9,0,18,8.1,18,18Z"/>
-          </clipPath>
-          <clipPath id="about-clip">
-            <path transform="translate(0 -27)" d="M150.9,444.4V179.5h114.5c9.9,0,18,8.1,18,18v229c0,9.9-8.1,18-18,18h-114.5Z"/><path transform="translate(0 -27)" d="M0,426.5v-114.5h132.5v132.5H18c-9.9,0-18-8.1-18-18Z"/>
-          </clipPath>
-          <clipPath id="work-clip">
-            <path transform="translate(0 414.4)" d="M132.5,27v264.9H18c-9.9,0-18-8.1-18-18V45c0-9.9,8.1-18,18-18h114.5Z"/><path transform="translate(0 414.4)" d="M0,426.5v-114.5h132.5v132.5H18c-9.9,0-18-8.1-18-18Z"/>
-          </clipPath>
-          <clipPath id="contact-clip">
-            <path transform="translate(0 414.4)" d="M283.3,45v114.5h-132.5V27h114.5c9.9,0,18,8.1,18,18Z"/><path transform="translate(0 414.4)" d="M150.9,444.4V179.5h114.5c9.9,0,18,8.1,18,18v229c0,9.9-8.1,18-18,18h-114.5Z"/>
-          </clipPath>
-          </defs>
         <a class="tile home" href="index.html" aria-label="Home">
-          <g class="tile-preview" clip-path="url(#home-clip)"><rect width="284" height="418" fill="#292929"/><image href="images/hero.jpg" width="284" height="418" preserveAspectRatio="xMidYMid slice" opacity=".8"/></g>
           <g transform="translate(0 -27)"><path class="target" d="M132.5,27v264.9H18c-9.9,0-18-8.1-18-18V45c0-9.9,8.1-18,18-18h114.5Z"/><path class="target" d="M283.3,45v114.5h-132.5V27h114.5c9.9,0,18,8.1,18,18Z"/></g>
-          <rect class="label-back" x="10" y="164" width="123" height="37" rx="8"/>
-          <text class="label" x="14" y="192">Home</text>
+          <text class="label" transform="translate(66.25 132.45) rotate(-90)">Home</text>
         </a>
         <a class="tile about" href="about.html" aria-label="About">
-          <g class="tile-preview" clip-path="url(#about-clip)"><rect width="284" height="418" fill="#525052"/><image href="images/about-cut-01.webp" x="65" y="36" width="230" height="375" preserveAspectRatio="xMidYMid slice" opacity=".85"/></g>
           <g transform="translate(0 -27)"><path class="target" d="M150.9,444.4V179.5h114.5c9.9,0,18,8.1,18,18v229c0,9.9-8.1,18-18,18h-114.5Z"/><path class="target" d="M0,426.5v-114.5h132.5v132.5H18c-9.9,0-18-8.1-18-18Z"/></g>
-          <rect class="label-back" x="161" y="315" width="123" height="37" rx="8"/>
-          <text class="label" x="165" y="343">About</text>
+          <text class="label" transform="translate(217.1 284.95) rotate(-90)">About</text>
         </a>
         <a class="tile work" href="work.html" aria-label="Work">
-          <g class="tile-preview" clip-path="url(#work-clip)"><rect y="441" width="284" height="418" fill="#080808"/><text x="-6" y="540" class="crop-type" font-size="38" fill="#f2f2f2">SELECTED<tspan x="-6" dy="36">WORK</tspan></text><rect y="729" width="284" height="130" fill="#efeeeb"/><text x="8" y="772" class="crop-type" font-size="31" fill="#171717">CASE STUDIES<tspan x="8" dy="31">IN PREPARATION.</tspan></text></g>
           <g transform="translate(0 414.4)"><path class="target" d="M132.5,27v264.9H18c-9.9,0-18-8.1-18-18V45c0-9.9,8.1-18,18-18h114.5Z"/><path class="target" d="M0,426.5v-114.5h132.5v132.5H18c-9.9,0-18-8.1-18-18Z"/></g>
-          <rect class="label-back" x="10" y="632" width="123" height="37" rx="8"/>
-          <text class="label" x="14" y="660">Work</text>
+          <text class="label" transform="translate(66.25 573.85) rotate(-90)">Work</text>
         </a>
         <a class="tile contact" href="contact.html" aria-label="Contact">
-          <g class="tile-preview" clip-path="url(#contact-clip)"><rect y="441" width="284" height="418" fill="#555048"/><text x="126" y="542" class="crop-type" font-size="45" fill="#f5f2eb">SAY<tspan x="126" dy="46">HELLO.</tspan></text><path d="M139 712h149M139 723h149M139 734h149" stroke="#d5c9b7" opacity=".55"/></g>
           <g transform="translate(0 414.4)"><path class="target" d="M283.3,45v114.5h-132.5V27h114.5c9.9,0,18,8.1,18,18Z"/><path class="target" d="M150.9,444.4V179.5h114.5c9.9,0,18,8.1,18,18v229c0,9.9-8.1,18-18,18h-114.5Z"/></g>
-          <rect class="label-back" x="160" y="756" width="123" height="37" rx="8"/>
-          <text class="label" x="164" y="784">Contact</text>
+          <text class="label" transform="translate(217.1 726.35) rotate(-90)">Contact</text>
         </a>
         </svg>
       </nav>
     </div>
   </dialog>
-  <svg class="mask-defs" aria-hidden="true"><defs><clipPath id="work-reveal" clipPathUnits="userSpaceOnUse"><rect/><rect/></clipPath></defs></svg>
   <div class="reveal" hidden aria-hidden="true"><iframe title="Work page preview" src="work.html" tabindex="-1"></iframe></div>
   <script>
     const dialog = document.querySelector('dialog');
@@ -108,7 +84,6 @@
     const work = document.querySelector('.tile.work');
     const reveal = document.querySelector('.reveal');
     const frame = reveal.querySelector('iframe');
-    const masks = document.querySelectorAll('#work-reveal rect');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let transitioning = false;
 
@@ -123,34 +98,21 @@
       event.preventDefault();
       if (transitioning) return;
       transitioning = true;
-      const boxes = Array.from(work.querySelectorAll('.target'), shape => shape.getBoundingClientRect());
+      const box = work.querySelector('.target').getBoundingClientRect();
       const destination = work.getAttribute('href');
-      const start = performance.now();
-      const startScale = .62;
-      const height = innerHeight;
-      const width = innerWidth;
-      const left = boxes[0].left - 12;
-      const top = boxes[0].top - height * .16;
+      const initialClip = 'inset(' + box.top + 'px ' + (innerWidth - box.right) + 'px ' + (innerHeight - box.bottom) + 'px ' + box.left + 'px round 10px 0 0 10px)';
+      reveal.style.clipPath = initialClip;
       reveal.hidden = false;
       reveal.showPopover();
       dialog.classList.add('is-transitioning');
 
-      function draw(now) {
-        const t = Math.min(1, (now - start) / 650);
-        const p = 1 - (1 - t) ** 3;
-        boxes.forEach((box, i) => {
-          const mask = masks[i];
-          mask.setAttribute('x', box.left * (1 - p));
-          mask.setAttribute('y', box.top * (1 - p));
-          mask.setAttribute('width', box.width + (width - box.width) * p);
-          mask.setAttribute('height', box.height + (height - box.height) * p);
-          mask.setAttribute('rx', 12 * (1 - p));
-        });
-        frame.style.transform = 'translate(' + left * (1 - p) + 'px,' + top * (1 - p) + 'px) scale(' + (startScale + (1 - startScale) * p) + ')';
-        if (t < 1) requestAnimationFrame(draw);
-        else location.assign(destination);
-      }
-      draw(start);
+      const expansion = reveal.animate(
+        [{ clipPath: initialClip }, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)' }],
+        { duration: 440, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+      );
+      const dissolve = frame.animate([{ opacity: 0 }, { opacity: 1 }],
+        { delay: 145, duration: 270, easing: 'ease-out', fill: 'forwards' });
+      Promise.allSettled([expansion.finished, dissolve.finished]).then(() => location.assign(destination));
     }
 
     if (typeof reveal.showPopover === 'function') {
@@ -160,6 +122,8 @@
     addEventListener('pageshow', event => {
       if (event.persisted && transitioning) {
         transitioning = false;
+        reveal.getAnimations().forEach(animation => animation.cancel());
+        frame.getAnimations().forEach(animation => animation.cancel());
         reveal.hidePopover();
         reveal.hidden = true;
         dialog.classList.remove('is-transitioning');
