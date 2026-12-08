@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sepehr Sarempour | Portfolio opening demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: #141414;
+      background: #efeeeb;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: clamp(20px, 5svh, 52px);
+      padding: 28px 12px 40px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .075em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .composition {
+      --mark-width: min(32vw, 220px, 22svh);
+      --label-gap: clamp(10px, 3vw, 30px);
+      position: relative;
+      width: min(100%, 720px);
+      height: calc(var(--mark-width) * 3.0314);
+    }
+    .destination {
+      position: absolute;
+      inset: 0;
+      color: inherit;
+      text-decoration: none;
+      pointer-events: none;
+      transition: color .22s ease;
+    }
+    .destination svg {
+      position: absolute;
+      left: 50%;
+      width: var(--mark-width);
+      height: 100%;
+      transform: translateX(-50%);
+      overflow: visible;
+      fill: currentColor;
+    }
+    .destination path { pointer-events: visiblePainted; cursor: pointer; }
+    .destination span {
+      position: absolute;
+      top: var(--label-y);
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 1.2vw, 10px);
+      min-height: 44px;
+      transform: translateY(-50%);
+      font-size: clamp(13px, 3vw, 23px);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .destination.left span { right: calc(50% + var(--mark-width) / 2 + var(--label-gap)); }
+    .destination.right span { left: calc(50% + var(--mark-width) / 2 + var(--label-gap)); }
+    .destination span::after {
+      content: "";
+      width: clamp(5px, 1.8vw, 20px);
+      height: 1px;
+      background: currentColor;
+      opacity: .45;
+    }
+    .destination.right span::after { order: -1; }
+    .destination:hover, .destination:focus-visible { color: #a43523; }
+    .destination:focus-visible { outline: none; }
+    .destination:focus-visible span { outline: 2px solid currentColor; outline-offset: 4px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .destination span {
+        animation: label-in .36s cubic-bezier(.16, 1, .3, 1) both;
+        animation-delay: calc(.14s + var(--order) * .045s);
+      }
+      @keyframes label-in {
+        from { opacity: 0; transform: translateY(calc(-50% + 6px)); }
+        to { opacity: 1; transform: translateY(-50%); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sepehr Sarempour</h1>
+    <nav class="composition" aria-label="Portfolio">
+      <a class="destination left" href="index.html" style="--label-y:15%;--order:0">
+        <svg viewBox="0 0 283.3 858.8" aria-hidden="true" focusable="false">
+          <g transform="translate(0 -27)">
+            <path d="M132.5,27v264.9H18c-9.9,0-18-8.1-18-18V45c0-9.9,8.1-18,18-18h114.5Z"/>
+            <path d="M283.3,45v114.5h-132.5V27h114.5c9.9,0,18,8.1,18,18Z"/>
+          </g>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a class="destination right" href="about.html" style="--label-y:38%;--order:1">
+        <svg viewBox="0 0 283.3 858.8" aria-hidden="true" focusable="false">
+          <g transform="translate(0 -27)">
+            <path d="M150.9,444.4V179.5h114.5c9.9,0,18,8.1,18,18v229c0,9.9-8.1,18-18,18h-114.5Z"/>
+            <path d="M0,426.5v-114.5h132.5v132.5H18c-9.9,0-18-8.1-18-18Z"/>
+          </g>
+        </svg>
+        <span>About</span>
+      </a>
+      <a class="destination left" href="work.html" style="--label-y:65%;--order:2">
+        <svg viewBox="0 0 283.3 858.8" aria-hidden="true" focusable="false">
+          <g transform="translate(0 414.4)">
+            <path d="M132.5,27v264.9H18c-9.9,0-18-8.1-18-18V45c0-9.9,8.1-18,18-18h114.5Z"/>
+            <path d="M0,426.5v-114.5h132.5v132.5H18c-9.9,0-18-8.1-18-18Z"/>
+          </g>
+        </svg>
+        <span>Work</span>
+      </a>
+      <a class="destination right" href="contact.html" style="--label-y:86%;--order:3">
+        <svg viewBox="0 0 283.3 858.8" aria-hidden="true" focusable="false">
+          <g transform="translate(0 414.4)">
+            <path d="M283.3,45v114.5h-132.5V27h114.5c9.9,0,18,8.1,18,18Z"/>
+            <path d="M150.9,444.4V179.5h114.5c9.9,0,18,8.1,18,18v229c0,9.9-8.1,18-18,18h-114.5Z"/>
+          </g>
+        </svg>
+        <span>Contact</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
