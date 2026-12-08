@@ -133,11 +133,12 @@ if (zoomables.length) {
 
 // Hand off to the real destination with the browser's cross-document transition.
 (() => {
-  if (!menuPanel || !('PageRevealEvent' in window) || !('PageSwapEvent' in window)) return;
+  if (!menuPanel) return;
   const key = 'portfolio-menu-reveal';
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let selectedLink;
+  let curtain;
 
   menuPanel.querySelector('.menu-links')?.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
@@ -149,20 +150,44 @@ if (zoomables.length) {
     }
     const target = new URL(link.href);
     if (target.origin !== location.origin || target.href === location.href) return;
-    const box = link.getBoundingClientRect();
-    const percent = (coordinate, extent) => Math.max(0, Math.min(100, coordinate / extent * 100));
-    const edges = [percent(box.top - 6, innerHeight), percent(innerWidth - box.right, innerWidth),
-      percent(innerHeight - box.bottom + 6, innerHeight), percent(box.left, innerWidth)];
-    try {
-      sessionStorage.setItem(key, JSON.stringify({ target: target.href, edges, time: Date.now() }));
-    } catch {
-      return;
-    }
     event.preventDefault();
     selectedLink = link;
-    selectedLink.classList.add('is-lifting');
-    setTimeout(() => location.assign(target.href), 90);
+    link.classList.add('is-lifting');
+    setTimeout(() => expandTile(link, target), 90);
   });
+
+  function expandTile(link, target) {
+    const box = link.getBoundingClientRect();
+    const percent = (coordinate, extent) => Math.max(0, Math.min(100, coordinate / extent * 100));
+    const edges = [percent(box.top, innerHeight), percent(innerWidth - box.right, innerWidth),
+      percent(innerHeight - box.bottom, innerHeight), percent(box.left, innerWidth)];
+    const startClip = 'inset(' + edges.map(value => value + '%').join(' ') + ' round 10px)';
+    const currentColor = getComputedStyle(link).backgroundColor;
+    curtain = document.createElement('div');
+    curtain.setAttribute('aria-hidden', 'true');
+    Object.assign(curtain.style, {
+      position: 'fixed', inset: '0', zIndex: '3000',
+      backgroundColor: currentColor, clipPath: startClip
+    });
+    document.body.append(curtain);
+
+    const finish = () => {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ target: target.href, edges: [0, 0, 0, 0], time: Date.now() }));
+      } catch {
+        // Blocking browser storage does not prevent navigation.
+      }
+      location.assign(target.href);
+    };
+    if (typeof curtain.animate !== 'function') {
+      finish();
+      return;
+    }
+    curtain.animate([
+      { clipPath: startClip, backgroundColor: currentColor },
+      { clipPath: 'inset(0% 0% 0% 0% round 0px)', backgroundColor: '#050505' }
+    ], { duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }).finished.then(finish, finish);
+  }
 
   addEventListener('pagereveal', ({ viewTransition }) => {
     root.classList.remove('menu-arrival');
@@ -189,6 +214,8 @@ if (zoomables.length) {
   });
 
   addEventListener('pageshow', () => {
+    curtain?.remove();
+    curtain = undefined;
     selectedLink?.classList.remove('is-lifting');
     selectedLink = undefined;
   });
