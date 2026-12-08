@@ -24,25 +24,32 @@
   <style>
     .receipt-demo { grid-column: 1 / -1; width: min(100%, 520px); }
     .receipt-demo .button { margin-bottom: 20px; }
+    .receipt-printer { position: relative; z-index: 10000; min-height: 84px; }
+    .menu-open .receipt-printer { z-index: auto; }
     .printer-slot {
-      position: relative; z-index: 10000; height: 11px; padding: 3px 11px 0;
-      border: 1px solid #373737; border-radius: 6px;
-      background: linear-gradient(#393939, #181818 55%, #2a2a2a);
-      box-shadow: 0 2px 3px #0005, inset 0 1px #fff3;
+      position: relative; height: 84px;
+      border: 1px solid #373936; border-radius: 12px;
+      background: linear-gradient(180deg, #5b5e59, #444743 14%, #393c38 88%, #343632);
+      box-shadow: inset 0 1px 3px #ffffff42, inset 0 -2px 3px #0004, 0 3px 7px #0004;
     }
     .printer-slot::after {
-      content: ""; display: block; height: 7px; border-radius: 2px 2px 0 0;
-      background: #080808; box-shadow: inset 0 2px 2px #000;
+      content: ""; position: absolute; inset: 30px 8% auto; height: 14px;
+      border: 1px solid #30322f; border-radius: 8px;
+      background: linear-gradient(#060706, #191b18 78%, #32352f);
+      box-shadow: inset 0 2px 4px #000, 0 1px 2px #ffffff40;
     }
-    .menu-open .printer-slot { z-index: 1; }
-    .paper-window { position: relative; height: 0; overflow: hidden; margin: -2px 7px 0; }
+    .paper-window {
+      position: relative; height: 0; overflow: hidden;
+      width: 78%; margin: -47px auto 0;
+      filter: drop-shadow(0 3px 3px #0003);
+    }
     .receipt-paper {
-      position: absolute; bottom: 0; inset-inline: 5px; padding: 36px 22px 38px;
-      background: linear-gradient(98deg, #efeade, #fffdf6 12%, #faf7ee 86%, #ede7d9);
+      position: absolute; bottom: 0; inset-inline: 5px; padding: 29px 20px 46px;
+      background: linear-gradient(180deg, #0000 12%, #3c382614 45%, #fff8 66%, #4f46361f), linear-gradient(92deg, #e4e0d5, #fffdf6 12%, #fbf9f2 87%, #e8e4da);
       color: #141414; box-shadow: 0 1px 5px #0002; font: 500 15px/1.45 var(--font-mono);
       clip-path: polygon(0 0, 100% 0, 100.00% calc(100% - 3px), 97.22% 100%, 94.44% calc(100% - 3px), 91.67% 100%, 88.89% calc(100% - 3px), 86.11% 100%, 83.33% calc(100% - 3px), 80.56% 100%, 77.78% calc(100% - 3px), 75.00% 100%, 72.22% calc(100% - 3px), 69.44% 100%, 66.67% calc(100% - 3px), 63.89% 100%, 61.11% calc(100% - 3px), 58.33% 100%, 55.56% calc(100% - 3px), 52.78% 100%, 50.00% calc(100% - 3px), 47.22% 100%, 44.44% calc(100% - 3px), 41.67% 100%, 38.89% calc(100% - 3px), 36.11% 100%, 33.33% calc(100% - 3px), 30.56% 100%, 27.78% calc(100% - 3px), 25.00% 100%, 22.22% calc(100% - 3px), 19.44% 100%, 16.67% calc(100% - 3px), 13.89% 100%, 11.11% calc(100% - 3px), 8.33% 100%, 5.56% calc(100% - 3px), 2.78% 100%, 0 100%);
     }
-    .receipt-paper header { display: flex; align-items: center; gap: 12px; margin-bottom: 19px; }
+    .receipt-paper header { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-bottom: 19px; text-align: center; text-transform: uppercase; letter-spacing: .045em; }
     .receipt-mark { display: inline-flex; gap: 3px; flex: none; }
     .receipt-mark img { width: 18px; height: auto; }
     .receipt-row { display: grid; gap: 3px; padding: 13px 0; min-height: 60px; border-top: 1px dashed #89857b; overflow-wrap: anywhere; }
@@ -50,9 +57,9 @@
     a.receipt-row:hover strong, a.receipt-row:focus-visible strong { text-decoration: underline; }
     .receipt-row:active { background: #e8e2d4; }
     .paper-window::after {
-      content: ""; position: absolute; inset: 0 5px auto; height: 24px;
+      content: ""; position: absolute; inset: 0 5px auto; height: 25px;
       pointer-events: none;
-      background: linear-gradient(#0006, #0001 44%, #fff2 68%, transparent);
+      background: linear-gradient(#0008, #0002 45%, #fff2 70%, transparent);
     }
     @media (max-width: 500px) { .receipt-paper { padding-inline: 16px; font-size: 13px; } }
   </style>
@@ -116,6 +123,7 @@
       <div class="section-grid">
         <div class="receipt-demo">
           <button type="button" class="button dark" aria-expanded="false" aria-controls="receipt-window">Get in touch</button>
+          <div class="receipt-printer">
           <div class="printer-slot" aria-hidden="true"></div>
           <div class="paper-window" id="receipt-window" aria-hidden="true" inert>
             <div class="receipt-paper">
@@ -124,6 +132,7 @@
               <a class="receipt-row" href="https://www.instagram.com/mostdefinitelysepehr/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>@mostdefinitelysepehr</strong></a>
               <div class="receipt-row"><span>Phone · preview</span><strong>+98 ••• ••• ••••</strong></div>
             </div>
+          </div>
           </div>
         </div>
 
