@@ -130,3 +130,66 @@ if (zoomables.length) {
     }
   });
 }
+
+// Hand off to the real destination with the browser's cross-document transition.
+(() => {
+  if (!menuPanel || !('PageRevealEvent' in window) || !('PageSwapEvent' in window)) return;
+  const key = 'portfolio-menu-reveal';
+  const root = document.documentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let selectedLink;
+
+  menuPanel.querySelector('.menu-links')?.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || reducedMotion.matches || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) return;
+    if (selectedLink) {
+      event.preventDefault();
+      return;
+    }
+    const target = new URL(link.href);
+    if (target.origin !== location.origin || target.href === location.href) return;
+    const box = link.getBoundingClientRect();
+    const percent = (coordinate, extent) => Math.max(0, Math.min(100, coordinate / extent * 100));
+    const edges = [percent(box.top - 6, innerHeight), percent(innerWidth - box.right, innerWidth),
+      percent(innerHeight - box.bottom + 6, innerHeight), percent(box.left, innerWidth)];
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ target: target.href, edges, time: Date.now() }));
+    } catch {
+      return;
+    }
+    event.preventDefault();
+    selectedLink = link;
+    selectedLink.classList.add('is-lifting');
+    setTimeout(() => location.assign(target.href), 90);
+  });
+
+  addEventListener('pagereveal', ({ viewTransition }) => {
+    root.classList.remove('menu-arrival');
+    root.style.removeProperty('--menu-reveal-clip');
+    let pending;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+    } catch {
+      viewTransition?.skipTransition();
+      return;
+    }
+    if (!viewTransition) return;
+    if (pending?.target !== location.href || Date.now() - pending.time > 4000 || reducedMotion.matches ||
+        pending.edges?.length !== 4 || !pending.edges.every(value => Number.isFinite(value) && value >= 0 && value <= 100)) {
+      viewTransition.skipTransition();
+      return;
+    }
+    root.style.setProperty('--menu-reveal-clip', 'inset(' + pending.edges.map(value => value + '%').join(' ') + ' round 10px)');
+    root.classList.add('menu-arrival');
+    document.querySelector('.hero')?.getAnimations({ subtree: true }).forEach(animation => {
+      if (animation.animationName === 'heroIn' || animation.animationName === 'heroWipe') animation.finish();
+    });
+  });
+
+  addEventListener('pageshow', () => {
+    selectedLink?.classList.remove('is-lifting');
+    selectedLink = undefined;
+  });
+})();
