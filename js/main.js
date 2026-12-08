@@ -220,3 +220,45 @@ if (zoomables.length) {
     selectedLink = undefined;
   });
 })();
+
+// Hold touch feedback long enough to register before following a page link.
+(() => {
+  const controls = 'a.button, button.button, a.work-card, a.contact-card, button.contact-card, a.zoomable, button.zoomable';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let touched;
+  let leaving = false;
+
+  document.addEventListener('pointerdown', event => {
+    touched = event.pointerType === 'touch' ? event.target.closest(controls) : null;
+  }, { passive: true });
+  document.addEventListener('pointercancel', () => { touched = null; }, { passive: true });
+
+  document.addEventListener('click', event => {
+    const control = event.target.closest(controls);
+    if (!control || control !== touched || !event.detail) return;
+    touched = null;
+    if (motion.matches || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        typeof control.animate !== 'function') return;
+    const followsPage = control instanceof HTMLAnchorElement && control.href && !control.target && !control.hasAttribute('download') &&
+      new URL(control.href).origin === location.origin && !control.getAttribute('href').startsWith('#');
+    if (followsPage) {
+      event.preventDefault();
+      if (leaving) return;
+      leaving = true;
+    }
+    let animation;
+    try {
+      animation = control.animate([
+        { transform: 'translateY(3px) scale(.96)', filter: 'brightness(.82)', offset: 0 },
+        { transform: 'translateY(3px) scale(.96)', filter: 'brightness(.82)', offset: .62 },
+        { transform: 'none', filter: 'none' }
+      ], { duration: 170, easing: 'ease-out' });
+    } catch {
+      if (followsPage) location.assign(control.href);
+      return;
+    }
+    if (followsPage) animation.finished.then(() => location.assign(control.href), () => location.assign(control.href));
+  });
+
+  addEventListener('pageshow', () => { leaving = false; touched = null; });
+})();
