@@ -1765,3 +1765,29 @@ html.js .menu-links a:active { filter: brightness(.83); }
   --piece-top: 107.57%; --piece-left: 0%; --piece-corners: 0 0 0 var(--tile-radius);
 }
 
+/* Keep the outgoing menu visible while the destination opens from its tile. */
+@view-transition { navigation: auto; }
+
+::view-transition-group(root) { animation-duration: 0s; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.js .menu-links a.is-lifting {
+  translate: 0 -6px;
+  filter: brightness(1.13);
+  transition: translate .09s ease-out, filter .09s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.menu-arrival::view-transition-group(root) { animation-duration: .43s; }
+  html.menu-arrival::view-transition-new(root) {
+    animation: menu-page-reveal .43s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes menu-page-reveal {
+    0% { clip-path: var(--menu-reveal-clip); opacity: .8; }
+    34% { opacity: 1; }
+    100% { clip-path: inset(0% 0% 0% 0% round 0px); opacity: 1; }
+  }
+}
